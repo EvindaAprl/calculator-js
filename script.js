@@ -19,9 +19,14 @@ function div(a, b) {
   return Number(a) / Number(b);
 }
 
-// Test Functions in Console
-console.log(add(5, 3));
-console.log(sub(7, 3));
-console.log(mul(2, 3));
-console.log(div(6, 3));
-console.log(div(5, 0)); // Test division by zero
+let firstNum;
+let secondNum;
+let operator;
+
+// Operate Function
+function operate(operator, firstNum, secondNum) {
+  return sub(firstNum, secondNum);
+}
+
+let result = operate("-", 5, 3);
+console.log(result);
