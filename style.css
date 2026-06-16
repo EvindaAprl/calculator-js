@@ -11,13 +11,19 @@ body {
   line-height: 1.6;
 }
 
+h1 {
+  text-align: center;
+  margin: 20px;
+}
+
 .calculator {
   width: 300px;
-  margin: 50px auto;
+  margin: auto;
   padding: 20px;
   background-color: #fff;
   border-radius: 5px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border: 1px solid black;
 }
 
 .display {
@@ -39,8 +45,20 @@ body {
 
 .clear-btn {
   flex: 0 0 100%;
+  background-color: black;
+  color: white;
 }
 
-.btn {
+.btn.operator {
+  background-color: #5f6cdd;
+  color: white;
+}
+
+.btn-equals {
+  background-color: #5cb85c;
+  color: white;
+}
+
+.btn, .btn-operator, .btn-equals {
   flex: 0 0 calc(25% - (3 * 10px) / 4);
 }
