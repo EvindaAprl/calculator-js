@@ -23,7 +23,7 @@ function div(a, b) {
 function operate(operator, firstNum, secondNum) {
   if (operator === "+") return add(firstNum, secondNum);
   if (operator === "-") return sub(firstNum, secondNum);
-  if (operator === "*") return mul(firstNum, secondNum);
+  if (operator === "x") return mul(firstNum, secondNum);
   if (operator === "/") return div(firstNum, secondNum);
   return "Invalid operator";
 }
@@ -41,23 +41,41 @@ function handleButtonClick(event) {
 
   const button = event.target;
   const buttonValue = button.textContent;
-  const result = operate(operator, firstNum, secondNum);
 
   // Clear button to reset calculator
   if (button.classList.contains("clear-btn")) {
-    displayText.value = "0";
     firstNum = "";
     secondNum = "";
     operator = "";
-    result = "";
+    isResultDisplayed = false;
+    displayText.value = "0";
+    return;
+  }
+
+  // Backspace button to remove last character from display
+  if (button.classList.contains("back-btn")) {
+    if (operator !== "" && secondNum === "") return;
+
+    if (displayText.value.length > 1 && !isNaN(displayText.value)) {
+      displayText.value = displayText.value.slice(0, -1);
+    } else {
+      displayText.value = "0";
+    }
+
+    if (operator === "") {
+      firstNum = displayText.value;
+    } else {
+      secondNum = displayText.value;
+    }
     return;
   }
 
   // Equals button to perform calculation
   if (button.classList.contains("equals")) {
     if (firstNum !== "" && operator !== "" && secondNum !== "") {
+      const result = operate(operator, firstNum, secondNum);
       displayText.value = isNaN(result) ? result : +Number(result).toFixed(9);
-      isResultDisplayed = true; 
+      isResultDisplayed = true;
 
       firstNum = result.toString();
       secondNum = "";
@@ -69,45 +87,48 @@ function handleButtonClick(event) {
   // Operator buttons to set the operator and prepare for second number input
   if (button.classList.contains("operator")) {
     if (secondNum !== "") {
+      const result = operate(operator, firstNum, secondNum);
       displayText.value = isNaN(result) ? result : +Number(result).toFixed(9);
-      isResultDisplayed = true; 
-
-      firstNum = result.toString();
+      isResultDisplayed = true;
       secondNum = "";
     }
     firstNum = displayText.value;
     operator = buttonValue;
+    isResultDisplayed = false;
     return;
   }
 
+  // Prevent user to add number after result is displayed
+  if (isResultDisplayed) {
+    firstNum = "";
+    secondNum = "";
+    operator = "";
+    isResultDisplayed = false;
+    displayText.value = "0";
+  }
+
+  // Prevent multiple decimal points in a number
+  if (buttonValue === "." && displayText.value.includes(".")) return;
+
   // Number buttons to build firstNum or secondNum
   if (operator === "") {
-    if (buttonValue === "." && displayText.value.includes(".")) return;
     if (buttonValue === "0" && displayText.value === "0") return;
 
     displayText.value = displayText.value === "0" && buttonValue !== "." ? buttonValue : displayText.value + buttonValue;
+    firstNum = displayText.value;
   } else {
     if (secondNum === "") {
       displayText.value = buttonValue === "." ? "0." : buttonValue;
     } else {
-      if (buttonValue === "." && secondNum.includes(".")) return;
-
       displayText.value = buttonValue !== "." && displayText.value === "0" ? buttonValue : displayText.value + buttonValue;
     }
 
     secondNum = displayText.value;
   }
-
-  // Prevent user to add number after result is displayed without pressing an operator
-  if (isResultDisplayed) {
-    if (operator === "") {
-      firstNum = "";
-      secondNum = "";
-      displayText.value = buttonValue === "." ? "0." : buttonValue;
-    }
-    isResultDisplayed = false;
-  }
 }
 
 // Event listener for button clicks
 buttonsContainer.addEventListener("click", handleButtonClick);
+
+// Event listener for keyboard input
+document.addEventListener("keydown", (e) => document.querySelector(`button[data-key="${e.key}" i]`)?.click());

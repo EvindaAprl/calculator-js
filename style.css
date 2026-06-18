@@ -56,11 +56,14 @@ h1 {
 }
 
 .clear-btn {
-  flex: 0 0 100%;
   background-color: black;
   color: white;
   border-radius: 5px;
   font-size: 20px;
+}
+
+.clear-btn, .back-btn {
+  flex: 0 0 calc(50% - (1 * 10px) / 2);
 }
 
 .clear-btn:active {
