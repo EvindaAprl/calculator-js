@@ -17,6 +17,6 @@ This is my project from the **Foundations Course** at [The Odin Project](https:/
 
 ## 🎮 How to Use
 
-1. Click the on-screen buttons to enter numbers and operators.
+1. Click the on-screen buttons or type on keyboard to enter numbers and operators.
 2. Press the equals (=) button to evaluate the current expression.
 3. Use the Clear (C) button to reset the calculator display and memory.
